@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Escuela Digital</title>
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: #e8f5e9;
+        margin:0;
+    }
+
+    .container{
+        display:flex;
+        width:80%;
+        margin:50px auto;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .left{
+        width:50%;
+        background:#2e7d32;
+        color:white;
+        text-align:center;
+        padding:30px;
+    }
+
+    .left img{
+        width:90%;
+        margin-top:20px;
+        border-radius:10px;
+    }
+
+    .right{
+        width:50%;
+        background:white;
+        padding:30px;
+    }
+
+    h2{
+        text-align:center;
+    }
+
+    input, select{
+        width:100%;
+        padding:10px;
+        margin:8px 0;
+        border:1px solid #ccc;
+        border-radius:5px;
+    }
+
+    button{
+        width:100%;
+        padding:10px;
+        background:#2e7d32;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#1b5e20;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="left">
+        <h2>Escuela Digital</h2>
+        <p>Formando profesionales en tecnología, diseño y desarrollo digital.</p>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Estudiantes">
+    </div>
+
+    <div class="right">
+        <h2>Formulario de Registro</h2>
+
+        <form id="formulario">
+            <input type="text" name="nombre" placeholder="Nombre" required>
+            <input type="text" name="apellidos" placeholder="Apellidos" required>
+            <input type="text" name="telefono" placeholder="Teléfono" required>
+            <input type="email" name="correo" placeholder="Correo" required>
+
+            <select name="carrera" required>
+                <option value="">Selecciona una carrera</option>
+                <option>Diseño Gráfico Digital</option>
+                <option>Desarrollo Web</option>
+                <option>Animación y VFX</option>
+                <option>Marketing Digital</option>
+            </select>
+
+            <button type="submit">Enviar Registro</button>
+        </form>
+
+        <p id="mensaje"></p>
+    </div>
+</div>
+
+<script>
+document.getElementById("formulario").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let datos = {
+        nombre: this.nombre.value,
+        apellidos: this.apellidos.value,
+        telefono: this.telefono.value,
+        correo: this.correo.value,
+        carrera: this.carrera.value
+    };
+
+    fetch("https://script.google.com/macros/s/AKfycbzjkXH9Qrnf2SgRn7AJrjvfz2nOgzLkucQkpLnJRnxQNyzPVo2prqdBQfzMKFlO09In/exec", {
+        method: "POST",
+        body: JSON.stringify(datos)
+    })
+    .then(res => res.text())
+    .then(res => {
+        document.getElementById("mensaje").innerText = "Registro enviado correctamente";
+        document.getElementById("formulario").reset();
+    })
+    .catch(err => {
+        document.getElementById("mensaje").innerText = "Error al enviar";
+    });
+});
+</script>
+
+</body>
+</html>
